@@ -92,7 +92,7 @@ The extension asks GdkPixbuf at runtime which formats are enabled, then matches 
 | SVG | `.svg`, `.svgz` | Converted when an SVG GdkPixbuf loader is installed. |
 | HEIC/HEIF, JPEG XL, QOI, TGA, OpenEXR, PNM/PBM/PGM/PPM, XBM, XPM, DDS, ICNS, camera RAW | various | Converted when a readable GdkPixbuf loader is installed. |
 
-What GdkPixbuf exposes depends on installed packages and loaders. Common non-JPEG image types that do **not** have a GdkPixbuf loader in the tested environment are hidden from the menu. Adding a readable GdkPixbuf loader for one of them makes it eligible automatically, even if GdkPixbuf cannot write that format.
+What GdkPixbuf exposes depends on installed packages and loaders. Image types without an installed readable GdkPixbuf loader are hidden from the menu. Adding a readable GdkPixbuf loader for one of them makes it eligible automatically, even if GdkPixbuf cannot write that format.
 
 Other limits:
 
@@ -445,7 +445,7 @@ nautilus --new-window "$HOME/Pictures"
 ## Compatibility and support
 
 - **Desktop:** GNOME Files (Nautilus) with extension API 4. The module is not compatible with Nautilus 42 or older, which used extension API 3.
-- **Prebuilt packages (v1.0.0):** `.deb` for `amd64` on Debian 12+ and Ubuntu 24.04+; `.pkg.tar.zst` for `x86_64` Arch Linux.
+- **Prebuilt packages (v1.0.0):** `.deb` for `amd64` on Debian 12+ and Ubuntu 24.04+; `.pkg.tar.zst` for `x86_64` Arch Linux. Package installation and extension provider tests are verified on Debian 12, Ubuntu 24.04, and Arch Linux.
 - **Source:** Linux/Unix-like systems with Nautilus 43+, GLib, GIO, GdkPixbuf, and a C toolchain. Verified on CachyOS/Arch with GNOME Files 51.2.
 - **Issues:** report bugs and feature requests at [github.com/kkazakov/nautilus-plugin-image-jpg/issues](https://github.com/kkazakov/nautilus-plugin-image-jpg/issues).
 - **Source:** [github.com/kkazakov/nautilus-plugin-image-jpg](https://github.com/kkazakov/nautilus-plugin-image-jpg).
