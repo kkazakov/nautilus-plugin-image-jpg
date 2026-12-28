@@ -1,0 +1,23 @@
+/build/
+/release/
+
+# Debian package build outputs
+/debian/.debhelper/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/nautilus-plugin-image-jpg*/
+/debian/tmp/
+/debian/*.debhelper.log
+/debian/*.substvars
+*.deb
+*.buildinfo
+*.changes
+
+# Arch package build outputs
+/packaging/arch/src/
+/packaging/arch/pkg/
+/packaging/arch/*.pkg.tar.zst
+/packaging/arch/*.pkg.tar.zst.sig
+
+core
+core.*
