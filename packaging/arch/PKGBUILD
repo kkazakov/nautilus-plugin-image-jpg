@@ -1,0 +1,29 @@
+# Maintainer: Krasimir Kazakov <kkazakov@gmail.com>
+
+pkgname=nautilus-plugin-image-jpg
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Convert to JPEG context-menu extension for GNOME Files'
+arch=('x86_64')
+url='https://github.com/kkazakov/nautilus-plugin-image-jpg'
+license=('MIT')
+depends=('nautilus>=43' 'gdk-pixbuf2')
+makedepends=('git' 'pkgconf')
+source=("git+${url}.git#tag=v${pkgver}")
+sha256sums=('SKIP')
+
+build() {
+  cd "$srcdir/$pkgname"
+  make
+}
+
+check() {
+  cd "$srcdir/$pkgname"
+  make test
+}
+
+package() {
+  cd "$srcdir/$pkgname"
+  make install DESTDIR="$pkgdir"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

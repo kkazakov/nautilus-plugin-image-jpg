@@ -1,0 +1,26 @@
+Source: nautilus-plugin-image-jpg
+Section: gnome
+Priority: optional
+Maintainer: Krasimir Kazakov <kkazakov@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               libgdk-pixbuf-2.0-dev,
+               libnautilus-extension-dev (>= 43~),
+               pkg-config
+Standards-Version: 4.6.2
+Homepage: https://github.com/kkazakov/nautilus-plugin-image-jpg
+Rules-Requires-Root: no
+
+Package: nautilus-plugin-image-jpg
+Architecture: any
+Depends: nautilus (>= 43~),
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: Convert to JPEG context-menu extension for GNOME Files
+ A tiny native Nautilus extension that adds "Convert to JPEG" to the
+ right-click menu of image files (except JPEGs) and saves a JPEG copy
+ next to each original as <filename>.jpg, or <filename>-1.jpg,
+ <filename>-2.jpg, and so on when that name is already taken.
+ .
+ It converts asynchronously, flattens alpha onto white, bakes
+ EXIF/TIFF orientation, preserves file permissions, never overwrites
+ existing files, and reports results through GNOME Files notifications.
