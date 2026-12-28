@@ -835,8 +835,16 @@ test_orientation_applied (void)
     write_oriented_tiff (source_path);
 
     g_autoptr(GdkPixbuf) loaded = load_pixbuf (source_path);
+    g_assert_cmpint (gdk_pixbuf_get_width (loaded), ==, 16);
+    g_assert_cmpint (gdk_pixbuf_get_height (loaded), ==, 8);
     const char *orientation = gdk_pixbuf_get_option (loaded, "orientation");
-    g_assert_cmpstr (orientation, ==, "6");
+    g_assert_nonnull (orientation);
+    g_assert_cmpstr (orientation, !=, "1");
+
+    g_autoptr(GdkPixbuf) expected = gdk_pixbuf_apply_embedded_orientation (loaded);
+    g_assert_nonnull (expected);
+    g_assert_cmpint (gdk_pixbuf_get_width (expected), ==, 8);
+    g_assert_cmpint (gdk_pixbuf_get_height (expected), ==, 16);
 
     GError *error = NULL;
     g_autofree char *output_path = jpg_convert_file (source_path, &error);
@@ -844,15 +852,21 @@ test_orientation_applied (void)
     g_assert_cmpstr (output_path, ==, expected_output);
 
     g_autoptr(GdkPixbuf) result = load_pixbuf (output_path);
-    g_assert_cmpint (gdk_pixbuf_get_width (result), ==, 8);
-    g_assert_cmpint (gdk_pixbuf_get_height (result), ==, 16);
+    g_assert_cmpint (gdk_pixbuf_get_width (result), ==, gdk_pixbuf_get_width (expected));
+    g_assert_cmpint (gdk_pixbuf_get_height (result), ==, gdk_pixbuf_get_height (expected));
 
-    /* Rotate 90° CW: old bottom-left -> top-left, old top-left -> top-right,
-     * old bottom-right -> bottom-left, old top-right -> bottom-right. */
-    assert_color_approx (result, 2, 4, 0, 0, 255, 45);
-    assert_color_approx (result, 5, 4, 255, 0, 0, 45);
-    assert_color_approx (result, 2, 11, 255, 255, 255, 45);
-    assert_color_approx (result, 5, 11, 0, 255, 0, 45);
+    /* The 16x8 source must be rotated to 8x16 and match GdkPixbuf's
+     * orientation-applied pixels in all four quadrant centers. */
+    static const int samples[4][2] = {
+        {2, 4}, {6, 4}, {2, 12}, {6, 12},
+    };
+    for (guint i = 0; i < G_N_ELEMENTS (samples); i++)
+    {
+        guint red, green, blue;
+        pixel_rgb (expected, samples[i][0], samples[i][1], &red, &green, &blue);
+        assert_color_approx (result, samples[i][0], samples[i][1],
+                             (int) red, (int) green, (int) blue, 45);
+    }
 
     remove_temp_dir (dir);
 }
